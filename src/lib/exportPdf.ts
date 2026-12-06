@@ -34,6 +34,7 @@ function prepareExportHtml(): string {
   if (!frame) return '';
 
   const exportRoot = frame.cloneNode(true) as HTMLElement;
+  exportRoot.querySelectorAll('[data-export-ignore]').forEach((node) => node.remove());
   exportRoot.style.boxShadow = 'none';
 
   const page = exportRoot.querySelector('.resume-page') as HTMLElement | null;

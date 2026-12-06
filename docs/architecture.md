@@ -27,6 +27,7 @@ flowchart LR
 | `src/components/Resume/` | `ResumePreview` and `sections/*` render the two-column A4 template. |
 | `src/lib/theme.ts` | Font options, size presets, typography ratios → CSS variables. |
 | `src/lib/exportPdf.ts` | Clones the preview into a hidden iframe with `@page { size: A4; margin: 0 }` and calls `print()`. |
+| `src/lib/pageOverflow.ts` | Works out how many A4 pages the preview needs. Drives the "Page 2 starts here" marker and the one-page hint, which are preview-only and stripped from the PDF. |
 | `src/lib/exportAtsText.ts` | Serialises `ResumeData` to structured plain text. |
 | `src/lib/importResume.ts` | Extracts text from PDF (pdf.js, lazy-loaded) or TXT, then parses it. |
 | `src/lib/parseAtsText.ts` / `parseResumeText.ts` | Parse the app's own ATS format exactly, or arbitrary resume text heuristically. |
